@@ -13,6 +13,8 @@ public class Article {
 
     private double price;
 
+    private String description;
+
     @ManyToOne
     private Category category;
 
