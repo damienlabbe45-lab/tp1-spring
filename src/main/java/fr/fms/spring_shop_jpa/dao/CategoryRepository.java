@@ -22,7 +22,7 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     @Modifying
     @Transactional
     @Query(nativeQuery = true, value = "UPDATE category SET name = :name WHERE id = :id")
-    public void UpdateById(@Param("id") double id, @Param("name") String name);
+    public void UpdateCategoryById(@Param("id") long id, @Param("name") String name);
 
     @Modifying
     @Transactional
