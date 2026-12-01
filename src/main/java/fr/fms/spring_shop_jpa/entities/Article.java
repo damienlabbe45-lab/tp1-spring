@@ -57,9 +57,10 @@ public class Article {
     public String toString() {
         return "Article{" +
                 "id=" + id +
-                ", name='" + name + '\'' +
-                ", brand='" + brand + '\'' +
-                ", price=" + price +
+                ", name=" + name + '\'' +
+                ", brand=" + brand + '\'' +
+                ", price=" + price + '\'' +
+                ", category=" + category + '\'' +
                 '}';
     }
 }
