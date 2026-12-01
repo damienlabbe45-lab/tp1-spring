@@ -4,6 +4,7 @@ import fr.fms.spring_shop_jpa.entities.Article;
 import fr.fms.spring_shop_jpa.entities.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -25,4 +26,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     public List<Article> findAll();
     @Query("SELECT a FROM Article a")
     public List<Article> getAll();
+    @Query("SELECT a FROM Article a WHERE a.brand like %:value% OR a.description like %:value%")
+    public List<Article> findByBrandContainsOrDescriptionContains(@Param("value") String value);
+
 }

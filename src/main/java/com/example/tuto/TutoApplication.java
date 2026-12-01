@@ -44,6 +44,8 @@ public class TutoApplication implements CommandLineRunner {
         System.out.println(articleRepository.findFirstByBrand("Apple"));
         articleRepository.findAll().forEach(System.out::println);
         articleRepository.getAll().forEach(System.out::println);
+        articleRepository.findByBrandContainsOrDescriptionContains("A").forEach(System.out::println);
+
     }
 
 }
