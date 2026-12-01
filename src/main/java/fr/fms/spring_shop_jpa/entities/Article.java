@@ -20,6 +20,14 @@ public class Article {
 
     public Article() {
     }
+    public Article(String name, String brand, double price, Category category, String description) {
+        this.name = name;
+        this.brand = brand;
+        this.price = price;
+        this.category = category;
+        this.description = description;
+    }
+
     public Article(String name, String brand, double price, Category category) {
         this.name = name;
         this.brand = brand;
@@ -55,6 +63,22 @@ public class Article {
         this.brand = brand;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     @Override
     public String toString() {
         return "Article{" +
@@ -63,6 +87,7 @@ public class Article {
                 ", brand=" + brand + '\'' +
                 ", price=" + price + '\'' +
                 ", category=" + category + '\'' +
+                ", description=" + description + '\'' +
                 '}';
     }
 }
