@@ -29,4 +29,5 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     @Query("SELECT a FROM Article a WHERE a.brand like %:value% OR a.description like %:value%")
     public List<Article> findByBrandContainsOrDescriptionContains(@Param("value") String value);
     public void deleteById(long id);
+    public void updateArticleById(Article article);
 }
