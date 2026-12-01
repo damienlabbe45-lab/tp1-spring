@@ -23,4 +23,9 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     @Transactional
     @Query(nativeQuery = true, value = "UPDATE category SET name = :name WHERE id = :id")
     public void UpdateById(@Param("id") double id, @Param("name") String name);
+
+    @Modifying
+    @Transactional
+    @Query(nativeQuery = true, value = "INSERT INTO category(name) VALUES(:name)")
+    public void insertCategory(@Param("name" )String name);
 }
