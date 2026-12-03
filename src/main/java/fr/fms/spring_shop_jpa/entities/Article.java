@@ -2,6 +2,11 @@ package fr.fms.spring_shop_jpa.entities;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "article",
+        uniqueConstraints = {
+        @UniqueConstraint(name = "uniquearticle", columnNames = {"name", "brand", "category_id"})
+        }
+)
 public class Article {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
