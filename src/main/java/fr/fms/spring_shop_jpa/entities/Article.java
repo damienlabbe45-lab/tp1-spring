@@ -12,10 +12,12 @@ public class Article {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String name;
 
     private String brand;
 
+    @Column(nullable = false)
     private double price;
 
     private String description;
