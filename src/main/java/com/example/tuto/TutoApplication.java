@@ -10,6 +10,8 @@ import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import utils.PaginatorApp;
+import utils.ScannerUtils;
 
 @SpringBootApplication
 @EnableJpaRepositories(basePackages = "fr.fms.spring_shop_jpa.dao")
@@ -45,6 +47,8 @@ public class TutoApplication implements CommandLineRunner {
         DisplayHelper.printList(articleRepository.findAll());
         DisplayHelper.printList(articleRepository.getAll());
         DisplayHelper.printList(articleRepository.findByBrandContainsOrDescriptionContains("A"));
+        ScannerUtils.getInstance();
+        new PaginatorApp(5).navigate(articleRepository::findAll);
         new ConsoleRouter(articleRepository, categoryRepository);
     }
 
