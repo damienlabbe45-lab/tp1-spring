@@ -31,10 +31,6 @@ public class Category {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
     @Override
     public String toString() {
         return " [Category numéro " + id +"; '" + name + ']';
