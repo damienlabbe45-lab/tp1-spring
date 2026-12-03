@@ -29,7 +29,7 @@ public class DisplayHelper {
     public static <T> void  printPage(Page<T> page, int currentPage){
         if(page.isEmpty()){System.out.println("il y a rien à afficher");}
         else{
-            System.out.println("_____ page "+ (currentPage + 1) +" " + page.getTotalPages() + "___________");
+            System.out.println("_____ page "+ (currentPage + 1) +" / " + page.getTotalPages() + "___________");
             printList(page.getContent());
         }
 
