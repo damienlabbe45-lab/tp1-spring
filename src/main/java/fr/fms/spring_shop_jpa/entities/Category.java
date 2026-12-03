@@ -6,6 +6,7 @@ import java.util.Collection;
 
 @Entity
 public class Category {
+    @Column(unique = true, nullable = false)
     private String name;
 
     @Id
