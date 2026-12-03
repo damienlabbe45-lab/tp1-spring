@@ -40,12 +40,12 @@ public class TutoApplication implements CommandLineRunner {
         articleRepository.save(new Article("ePad", "Apple", 99.99, tablet));
         articleRepository.save(new Article("R510", "Asus", 2000, PC));
         articleRepository.save(new Article("F2200X", "MSI", 1000, PC));
-        System.out.println(articleRepository.findById(2));
-        System.out.println(articleRepository.findFirstByBrand("Apple"));
-        articleRepository.findAll().forEach(System.out::println);
-        articleRepository.getAll().forEach(System.out::println);
-        articleRepository.findByBrandContainsOrDescriptionContains("A").forEach(System.out::println);
-
+        DisplayHelper.printItems(articleRepository.findById(2L));
+        DisplayHelper.printItems(articleRepository.findFirstByBrand("Apple"));
+        DisplayHelper.printList(articleRepository.findAll());
+        DisplayHelper.printList(articleRepository.getAll());
+        DisplayHelper.printList(articleRepository.findByBrandContainsOrDescriptionContains("A"));
+        new ConsoleRouter(articleRepository, categoryRepository);
     }
 
 }
