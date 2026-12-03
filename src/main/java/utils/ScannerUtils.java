@@ -54,5 +54,11 @@ public class ScannerUtils {
         return result;
     }
 
+    public static void consumeLine() {
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
+        }
+    }
+
 }
 
