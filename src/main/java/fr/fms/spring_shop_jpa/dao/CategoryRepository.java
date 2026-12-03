@@ -28,4 +28,6 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     @Transactional
     @Query(nativeQuery = true, value = "INSERT INTO category(name) VALUES(:name)")
     public void insertCategory(@Param("name" )String name);
+
+    public Category findCategoryByName(String name);
 }
